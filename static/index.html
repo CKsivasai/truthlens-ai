@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruthLens AI — Smart Fake News &amp; Misinformation Detector</title>
+  <meta name="description" content="Evidence-first AI misinformation detector. Verify screenshots, pasted text, and news URLs against multiple independent trusted sources." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button class="icon-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="brand-inline">
+        <span class="brand-logo-sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11.2 10.3 13l3.6-4"/></svg>
+        </span>
+        <span>TruthLens <span class="gradient-text">AI</span></span>
+      </div>
+      <button class="btn-primary-sm" data-nav="verify" data-tab="screenshot">Verify</button>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand" data-nav="dashboard" role="button" tabindex="0">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11.2 10.3 13l3.6-4"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">TruthLens <span class="gradient-text">AI</span></div>
+          <div class="brand-tag">Evidence-First Verifier</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Main Navigation">
+        <button class="nav-item active" data-nav="dashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <div class="nav-group-label">Verify Content</div>
+        <button class="nav-item" data-nav="verify" data-tab="screenshot">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span>Screenshot Scan</span>
+        </button>
+        <button class="nav-item" data-nav="verify" data-tab="text">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>Text / Message</span>
+        </button>
+        <button class="nav-item" data-nav="verify" data-tab="url">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Article URL</span>
+        </button>
+
+        <div class="nav-group-label">Archive &amp; Trust</div>
+        <button class="nav-item" data-nav="history">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>History</span>
+          <span class="nav-badge" id="historyCountBadge">0</span>
+        </button>
+        <button class="nav-item" data-nav="sources">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Source Guide</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="engineStatusPill">
+          <span class="status-dot"></span>
+          <span id="engineStatusText">Checking engine...</span>
+        </div>
+        <div class="footer-note">
+          100% Free &amp; Keyless<br />
+          Never fabricates sources
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Workspace -->
+    <main class="main-content" id="mainContent">
+      <!-- Views rendered dynamically by app.js -->
+      <div id="viewContainer" class="view-container"></div>
+    </main>
+  </div>
+
+  <!-- Verification Loading Overlay -->
+  <div class="loading-modal hidden" id="loadingModal" role="dialog" aria-modal="true" aria-labelledby="loadingTitle">
+    <div class="loading-card glass-panel">
+      <div class="scanner-ring">
+        <div class="scanner-core">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </div>
+      </div>
+      <h3 id="loadingTitle">Investigating Claim Across Sources</h3>
+      <p class="muted" id="loadingSubtitle">Please wait while TruthLens AI checks independent sources and evaluates evidence.</p>
+      <div class="step-tracker" id="loadingSteps">
+        <div class="load-step active"><span class="step-dot"></span><span>Extracting key factual claims</span></div>
+        <div class="load-step"><span class="step-dot"></span><span>Running linguistic &amp; framing risk analysis</span></div>
+        <div class="load-step"><span class="step-dot"></span><span>Querying news, fact-check &amp; official sources</span></div>
+        <div class="load-step"><span class="step-dot"></span><span>Deduplicating syndicated reports &amp; building verdict</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="confirm-modal hidden" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="confirm-card glass-panel">
+      <h3>Delete Investigation?</h3>
+      <p class="muted">This will permanently remove the saved report and any associated screenshot from local history.</p>
+      <div class="confirm-actions">
+        <button class="btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button class="btn-danger" id="confirmDeleteBtn">Delete Report</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/ocr.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
